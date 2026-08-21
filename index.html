@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сравнение скроллбаров: Windows vs macOS</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 800px;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-weight: 300;
+            font-size: 1.8rem;
+            margin-top: 0;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 16px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            border-radius: 4px;
+        }
+
+        /* Блок, который будет скроллиться по вертикали */
+        .scroll-vertical {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            height: 200px;          /* фиксированная высота – появится вертикальный скролл */
+            overflow-y: auto;       /* скролл только при необходимости */
+            margin-bottom: 30px;
+        }
+
+        .scroll-vertical p {
+            margin: 0 0 10px 0;
+            line-height: 1.6;
+        }
+
+        /* Блок с горизонтальным скроллом (при сужении окна) */
+        .scroll-horizontal {
+            background: #e9ecef;
+            border: 1px solid #adb5bd;
+            border-radius: 8px;
+            padding: 10px;
+            overflow-x: auto;       /* горизонтальный скролл при необходимости */
+            white-space: nowrap;    /* чтобы содержимое не переносилось */
+            margin-bottom: 30px;
+        }
+
+        .scroll-horizontal .item {
+            display: inline-block;
+            background: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            margin-right: 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Блок с фиксированной шириной и overflow: scroll (всегда показывает скролл) */
+        .scroll-always {
+            background: #f1f3f5;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            padding: 15px;
+            height: 100px;
+            width: 100%;            /* полная ширина родителя */
+            overflow: scroll;       /* всегда показывает и вертикальный, и горизонтальный скролл */
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Блок для демонстрации сдвига контента при появлении скролла */
+        .centered-box {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            border-radius: 8px;
+            padding: 20px;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Информация о ширине скроллбара (выводится через JS) */
+        .scrollbar-info {
+            margin-top: 25px;
+            padding: 12px;
+            background: #e2e3e5;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: monospace;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dashed #dee2e6;
+            margin: 30px 0;
+        }
+
+        .footer {
+            font-size: 0.8rem;
+            color: #6c757d;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>📜 Поведение скроллбаров: Windows vs macOS</h1>
+
+    <div class="note">
+        <strong>💡 На что смотреть:</strong> На Windows скроллбар занимает место и <em>сдвигает</em> содержимое блока. На macOS скроллбар (overlay) рисуется <em>поверх</em> контента, не влияя на ширину/высоту. Также обратите внимание на появление горизонтального скролла.
+    </div>
+
+    <!-- Вертикальный скролл -->
+    <h3>⬇️ Вертикальный скролл (overflow-y: auto)</h3>
+    <div class="scroll-vertical" id="verticalScroll">
+        <p><strong>Длинный текст для появления вертикального скролла:</strong></p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+        <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+        <p>Добавлено для уверенности, что скролл точно появится. Ещё один абзац. И ещё один, чтобы контент не помещался в 200px.</p>
+    </div>
+
+    <!-- Горизонтальный скролл -->
+    <h3>➡️ Горизонтальный скролл (overflow-x: auto)</h3>
+    <div class="scroll-horizontal" id="horizontalScroll">
+        <span class="item">Элемент 1</span>
+        <span class="item">Элемент 2</span>
+        <span class="item">Элемент 3</span>
+        <span class="item">Элемент 4</span>
+        <span class="item">Элемент 5</span>
+        <span class="item">Элемент 6</span>
+        <span class="item">Элемент 7</span>
+        <span class="item">Элемент 8</span>
+        <span class="item">Элемент 9</span>
+        <span class="item">Элемент 10</span>
+        <span class="item">Элемент 11</span>
+        <span class="item">Элемент 12</span>
+        <span class="item">Элемент 13</span>
+        <span class="item">Элемент 14</span>
+        <span class="item">Элемент 15</span>
+    </div>
+
+    <!-- Принудительный скролл (всегда виден) -->
+    <h3>🔄 Принудительный скролл (overflow: scroll)</h3>
+    <div class="scroll-always" id="alwaysScroll">
+        <p style="margin:0;">Этот блок имеет <code>overflow: scroll</code> – скроллбары видны всегда (даже если контент помещается).</p>
+        <p style="margin:5px 0 0 0;">На Windows они занимают место, на macOS – плавают поверх.</p>
+        <p style="margin:5px 0 0 0;">Сравните, как меняется видимая область.</p>
+    </div>
+
+    <hr>
+
+    <!-- Блок с центрированным текстом – покажет сдвиг при появлении скролла -->
+    <h3>📐 Сдвиг контента при появлении скролла</h3>
+    <div class="centered-box" id="centeredBox">
+        Этот блок центрируется по ширине родителя.<br>
+        <span style="font-size:0.9rem; color:#155724;">При появлении вертикального скролла (например, при изменении размера окна) на Windows этот блок сдвинется влево, на macOS – останется на месте.</span>
+    </div>
+
+    <div class="scrollbar-info" id="scrollbarInfo">
+        ⚙️ Ширина скроллбара (по данным браузера): <span id="scrollbarWidth">—</span> px
+    </div>
+
+    <div class="footer">
+        📸 Делайте скриншоты в масштабе 100% (Ctrl+0 / Cmd+0) при одинаковом размере окна браузера.
+    </div>
+</div>
+
+<script>
+    // Определяем ширину скроллбара с помощью трюка
+    (function getScrollbarWidth() {
+        const outer = document.createElement('div');
+        outer.style.visibility = 'hidden';
+        outer.style.overflow = 'scroll';
+        outer.style.width = '100px';
+        outer.style.height = '100px';
+        document.body.appendChild(outer);
+
+        const inner = document.createElement('div');
+        inner.style.width = '100%';
+        inner.style.height = '100%';
+        outer.appendChild(inner);
+
+        const scrollbarWidth = outer.offsetWidth - inner.offsetWidth;
+        document.body.removeChild(outer);
+
+        document.getElementById('scrollbarWidth').textContent = scrollbarWidth;
+    })();
+</script>
+</body>
+</html>
